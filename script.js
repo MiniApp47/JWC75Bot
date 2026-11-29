@@ -329,7 +329,7 @@ Micron 🔬: 160u/73u`,
           ],
           tarifs: [
             { weight: "5g", price: 70.0 },
-            { weight: "10g", price: 120.0 },
+            { weight: "10g", price: 130.0 },
             { weight: "25g", price: 250.0 },
             { weight: "50g", price: 400.0 },
             { weight: "100g", price: 750.0 },
