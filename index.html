@@ -1005,6 +1005,54 @@ body.jwc-captcha-locked { overflow:hidden !important; }
 #jwc-captcha-validate:disabled { opacity:.5; cursor:default; }
 .jwc-captcha-result { min-height:20px; margin:12px 0 0; }
 
+
+/* --- Notification d'accueil --- */
+/* Maintient le loader visible jusqu'à la fin de son fondu. */
+#page-loader { display: flex; }
+body.welcome-notice-open { overflow: hidden !important; }
+#welcome-notice[hidden], #welcome-notice-image[hidden] { display: none !important; }
+#welcome-notice {
+    position: fixed; inset: 0; z-index: 9998;
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box; padding: 18px;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    background: rgba(4, 8, 15, .78);
+    backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+    animation: welcomeNoticeFade .25s ease both;
+}
+.welcome-notice-panel {
+    position: relative; width: 100%; max-width: 420px;
+    max-height: 100%; box-sizing: border-box;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 24px 16px 16px; border-radius: 24px;
+    background: linear-gradient(155deg, #172c3c, #1c1337 75%);
+    border: 1px solid #00b4d8; box-shadow: 0 0 30px #00b4d844;
+    text-align: center; color: white;
+    animation: welcomeNoticePop .36s cubic-bezier(.2,.8,.2,1) both;
+}
+#welcome-notice-close {
+    position: absolute; top: 9px; right: 9px;
+    display: grid; place-items: center; width: 35px; height: 35px;
+    border-radius: 50%; border: 1px solid #ffffff50;
+    color: white; background: #101523; font-size: 24px; cursor: pointer;
+}
+#welcome-notice-title { margin: 12px 28px 18px; font-size: 20px; overflow-wrap: anywhere; }
+#welcome-notice-image {
+    display: block; width: 100%; max-height: 48vh;
+    object-fit: contain; border-radius: 12px; margin: 0 auto 15px;
+}
+#welcome-notice-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; font-size: 15px; margin: 12px 0 19px; }
+#welcome-notice-continue {
+    width: 100%; padding: 14px; border: 0; border-radius: 13px;
+    font: inherit; font-weight: 700; color: #071921;
+    background: linear-gradient(90deg, #00b4d8, #a6e80d); cursor: pointer;
+}
+#welcome-notice button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@keyframes welcomeNoticeFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcomeNoticePop { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #welcome-notice, .welcome-notice-panel { animation: none; } }
+
 </style>
 </head>
 
@@ -1431,6 +1479,18 @@ body.jwc-captcha-locked { overflow:hidden !important; }
     </div>
 
     <div id="notification-toast"></div>
+
+<!-- Notification d'accueil (contenu configuré dans script.js) -->
+<div id="welcome-notice" role="dialog" aria-modal="true" aria-labelledby="welcome-notice-title" aria-describedby="welcome-notice-text" hidden>
+    <section class="welcome-notice-panel">
+        <button id="welcome-notice-close" type="button" aria-label="Fermer">×</button>
+        <h2 id="welcome-notice-title"></h2>
+        <img id="welcome-notice-image" alt="Flyer d'information" hidden>
+        <p id="welcome-notice-text"></p>
+        <button id="welcome-notice-continue" type="button">J'ai compris</button>
+    </section>
+</div>
+
     <script src="script.js"></script>
 </body>
 

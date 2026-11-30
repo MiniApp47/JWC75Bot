@@ -1,3 +1,76 @@
+// ============================================================
+// NOTIFICATION D'ACCUEIL : MODIFIE UNIQUEMENT CE BLOC
+// ============================================================
+const welcomeNoticeConfig = {
+  enabled: true, // false = désactiver la notification
+  image: "Flyer.jpg", // image à côté de index.html
+  title: "📢 Information importante",
+  text: `⚠️ PROMO EXCEPTIONNELLE ⚠️
+
+🎁 5 GR DE FILTRE 🍫 OFFERTS 🎁
+
+🔥 À partir de 150 € de commande ! 🔥
+
+💎 Offre valable pendant quelques jours seulement cette semaine !
+
+⏳ Profitez-en avant qu’il ne soit trop tard ! ‼️`,
+  buttonText: "J'ai compris"
+};
+
+function initWelcomeNotice() {
+  const overlay = document.getElementById("welcome-notice");
+  const captcha = document.getElementById("jwc-entry-captcha");
+  if (!overlay || !welcomeNoticeConfig.enabled) return () => {};
+  const image = document.getElementById("welcome-notice-image");
+  const closeButton = document.getElementById("welcome-notice-close");
+  const continueButton = document.getElementById("welcome-notice-continue");
+  let loadingFinished = false;
+  let shown = false;
+  let previousFocus = null;
+  let observer = null;
+
+  document.getElementById("welcome-notice-title").textContent = welcomeNoticeConfig.title;
+  document.getElementById("welcome-notice-text").textContent = welcomeNoticeConfig.text;
+  continueButton.textContent = welcomeNoticeConfig.buttonText;
+  image.addEventListener("load", () => { image.hidden = false; });
+  image.addEventListener("error", () => { image.hidden = true; });
+  if (welcomeNoticeConfig.image) image.src = welcomeNoticeConfig.image;
+
+  function maybeShow() {
+    if (!loadingFinished || shown || (captcha && !captcha.hidden)) return;
+    shown = true;
+    if (observer) observer.disconnect();
+    previousFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add("welcome-notice-open");
+    closeButton.focus();
+  }
+  function close() {
+    if (overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.classList.remove("welcome-notice-open");
+    if (previousFocus && previousFocus.getClientRects().length) previousFocus.focus();
+  }
+  closeButton.addEventListener("click", close);
+  continueButton.addEventListener("click", close);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (overlay.hidden) return;
+    if (event.key === "Escape") { event.preventDefault(); close(); }
+    if (event.key === "Tab") {
+      event.preventDefault();
+      (document.activeElement === closeButton ? continueButton : closeButton).focus();
+    }
+  });
+  if (captcha) {
+    observer = new MutationObserver(maybeShow);
+    observer.observe(captcha, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  return () => { loadingFinished = true; maybeShow(); };
+}
+
 // Vérification visuelle (côté client uniquement). Les ressources statiques restent
 // accessibles directement : une protection réelle nécessite un serveur.
 function initJwcEntryCaptcha() {
@@ -58,6 +131,7 @@ function initJwcEntryCaptcha() {
 // Attend que le DOM soit entièrement chargé pour exécuter le script
 document.addEventListener("DOMContentLoaded", function () {
   initJwcEntryCaptcha();
+  const showWelcomeNoticeAfterLoading = initWelcomeNotice();
   const tg = window.Telegram.WebApp;
   tg.ready();
   tg.expand();
@@ -85,7 +159,10 @@ document.addEventListener("DOMContentLoaded", function () {
         loader.classList.remove("active");
         // Affiche la page Home par défaut
         document.getElementById("page-home").classList.add("active");
+        showWelcomeNoticeAfterLoading();
       }, 500); // Attend la fin du fondu
+    } else {
+      showWelcomeNoticeAfterLoading();
     }
   }, 2600); // 2600ms = 2.5s d'animation + 0.1s de délai
 
