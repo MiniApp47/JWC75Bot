@@ -645,7 +645,7 @@ Premium Cannabis⭐️⭐️⭐️⭐️⭐️`,
     },
 
 
-    {
+  /*   {
       id: "MACH",
       name: "MACH 🚀",
       type: "MACH 🚀",
@@ -654,7 +654,7 @@ Premium Cannabis⭐️⭐️⭐️⭐️⭐️`,
 
       // PAS DE FARMS, DIRECTEMENT LES PRODUITS
       products: [ ],
-    },
+    }, */
 
     // 4. 120U PREMIUM (Avec les options de goût qu'on a ajoutées)
     /*       {
