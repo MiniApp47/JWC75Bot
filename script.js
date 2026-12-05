@@ -286,6 +286,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
       products: [
          {
+          id: "Kérosène Krash⛽️🍼✅ ",
+          flag: "🇲🇦",
+          name: "Kérosène Krash⛽️🍼✅",
+          farm: "🧁BOUDIN-OREO 🧁",
+          promoEligible: true,
+          type: "Filtre/Dry",
+          image: "ProductKK.jpg",
+          video: "VideoKK.mp4",
+          description:` Saison : 2026 ⛰️
+🔬 Filtration : 90🔬
+Texture : Sec & pétant 💣
+
+             🧬Strains🧬
+✅Kérosène Krash⛽️🍼✅`,
+          tarifs: [
+            { weight: "10g", price: 60.0 },
+            { weight: "20g", price: 110.0 },
+            { weight: "25g", price: 180.0 },
+            { weight: "50g", price: 260.0 },
+            { weight: "100g", price: 420.0 },
+          ],
+        },
+         {
+          id: "pistachio chocolate🟢🍫✅ ",
+          flag: "🇲🇦",
+          name: "pistachio chocolate🟢🍫✅",
+          farm: "⚜️Chocolape Kush ⚜️",
+          promoEligible: true,
+          type: "Filtre/Dry",
+          image: "ProductPC.jpg",
+          video: "VideoPC.mp4",
+          description:` Saison : 2026 ⛰️
+🔬 Filtration : 90🔬
+Texture : Sec & pétant 💣
+🧬Strains🧬
+✅pistachio chocolate🟢🍫✅`,
+          tarifs: [
+            { weight: "10g", price: 60.0 },
+            { weight: "20g", price: 110.0 },
+            { weight: "25g", price: 180.0 },
+            { weight: "50g", price: 260.0 },
+            { weight: "100g", price: 420.0 },
+          ],
+        },
+         {
           id: "PÊCHE OZ ",
           flag: "🇲🇦",
           name: "PÊCHE OZ 🍑",
